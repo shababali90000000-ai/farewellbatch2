@@ -1,0 +1,3960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0,
+      maximum-scale=1.0,user-scalable=no">
+
+<meta name="theme-color" content="#03050a">
+
+<title>
+Batch 2 — A Chapter We Will Never Forget
+</title>
+
+<style>
+
+/* =========================================================
+   BATCH 2 — THE NOSTALGIA ARCHIVE
+   THE STANDARD SCHOOL SYSTEM — HEAD FAQIRIAN
+   COMPUTER SCIENCE COURSE
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg:#02040a;
+    --bg2:#070b14;
+
+    --white:#f4f7ff;
+    --soft:#c9d4e8;
+    --muted:#7e8ba1;
+
+    --blue:#7db7ff;
+    --blue2:#b7d8ff;
+
+    --gold:#d8b66a;
+
+    --glass:
+        rgba(255,255,255,.045);
+
+    --border:
+        rgba(190,215,255,.13);
+}
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            #0a1325 0%,
+            #03050b 45%,
+            #010206 100%
+        );
+
+    color:var(--white);
+
+    font-family:
+        Inter,
+        sans-serif;
+}
+
+body{
+
+    user-select:none;
+
+    -webkit-tap-highlight-color:
+        transparent;
+}
+
+/* =========================================================
+   MASTER CANVAS
+   ========================================================= */
+
+#canvas{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    z-index:1;
+}
+
+/* =========================================================
+   BACKGROUND CINEMA
+   ========================================================= */
+
+.aurora{
+
+    position:fixed;
+
+    inset:-30%;
+
+    z-index:2;
+
+    pointer-events:none;
+
+    background:
+
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(54,120,255,.13),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            ellipse at 85% 30%,
+            rgba(124,75,255,.10),
+            transparent 34%
+        ),
+
+        radial-gradient(
+            ellipse at 50% 90%,
+            rgba(32,142,255,.08),
+            transparent 38%
+        );
+
+    filter:
+        blur(90px);
+
+    animation:
+        auroraFloat 18s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+@keyframes auroraFloat{
+
+    0%{
+        transform:
+            translate(-3%,-2%)
+            scale(1);
+    }
+
+    50%{
+        transform:
+            translate(4%,3%)
+            scale(1.08);
+    }
+
+    100%{
+        transform:
+            translate(-2%,5%)
+            scale(1.03);
+    }
+}
+
+/* =========================================================
+   FILM GRAIN
+   ========================================================= */
+
+.grain{
+
+    position:fixed;
+
+    inset:-100%;
+
+    z-index:50;
+
+    pointer-events:none;
+
+    opacity:.055;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+    animation:
+        grainMove .18s steps(2)
+        infinite;
+}
+
+@keyframes grainMove{
+
+    0%{
+        transform:translate(0,0);
+    }
+
+    25%{
+        transform:translate(2%,-2%);
+    }
+
+    50%{
+        transform:translate(-2%,2%);
+    }
+
+    75%{
+        transform:translate(2%,2%);
+    }
+
+    100%{
+        transform:translate(-2%,-2%);
+    }
+}
+
+/* =========================================================
+   VIGNETTE
+   ========================================================= */
+
+.vignette{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:45;
+
+    pointer-events:none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 22%,
+            rgba(0,0,0,.22) 55%,
+            rgba(0,0,0,.82) 100%
+        );
+}
+
+/* =========================================================
+   TOP BRAND
+   ========================================================= */
+
+.topbar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+    right:0;
+
+    height:72px;
+
+    z-index:30;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:
+        0 clamp(18px,4vw,60px);
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.045);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(2,4,10,.75),
+            transparent
+        );
+
+    backdrop-filter:
+        blur(8px);
+
+    animation:
+        topbarReveal 1.5s
+        cubic-bezier(.16,1,.3,1)
+        forwards;
+}
+
+@keyframes topbarReveal{
+
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:13px;
+}
+
+.brand-mark{
+
+    width:9px;
+    height:9px;
+
+    border-radius:50%;
+
+    background:
+        var(--blue);
+
+    box-shadow:
+        0 0 10px var(--blue),
+        0 0 28px
+        rgba(125,183,255,.8);
+
+    animation:
+        breathingDot 2s
+        ease-in-out
+        infinite;
+}
+
+@keyframes breathingDot{
+
+    0%,100%{
+        transform:scale(.75);
+        opacity:.45;
+    }
+
+    50%{
+        transform:scale(1.3);
+        opacity:1;
+    }
+}
+
+.brand-text{
+
+    font-size:9px;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    color:
+        rgba(235,243,255,.65);
+}
+
+.progress-area{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.progress{
+
+    width:
+        clamp(80px,12vw,160px);
+
+    height:2px;
+
+    background:
+        rgba(255,255,255,.1);
+
+    overflow:hidden;
+}
+
+.progress-fill{
+
+    width:0%;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--blue),
+            #fff
+        );
+
+    box-shadow:
+        0 0 12px
+        rgba(125,183,255,.7);
+
+    transition:
+        width .8s
+        cubic-bezier(.16,1,.3,1);
+}
+
+.counter{
+
+    font-size:9px;
+
+    letter-spacing:2px;
+
+    color:
+        rgba(255,255,255,.4);
+}
+
+/* =========================================================
+   MAIN STAGE
+   ========================================================= */
+
+.stage{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:10;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:
+        100px 20px 80px;
+
+    perspective:1400px;
+}
+
+.page{
+
+    position:absolute;
+
+    width:min(1100px,92vw);
+
+    height:min(690px,78vh);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:
+        translate3d(0,40px,0)
+        scale(.96)
+        rotateX(4deg);
+
+    transition:
+
+        opacity .9s
+        cubic-bezier(.16,1,.3,1),
+
+        transform 1.1s
+        cubic-bezier(.16,1,.3,1),
+
+        visibility 0s linear 1s;
+}
+
+.page.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:
+        translate3d(0,0,0)
+        scale(1)
+        rotateX(0);
+
+    transition:
+
+        opacity .9s
+        cubic-bezier(.16,1,.3,1),
+
+        transform 1.1s
+        cubic-bezier(.16,1,.3,1),
+
+        visibility 0s;
+}
+
+/* =========================================================
+   PAGE DECOR
+   ========================================================= */
+
+.page::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(95,155,255,.07),
+            transparent 70%
+        );
+
+    filter:blur(20px);
+
+    z-index:-1;
+
+    animation:
+        pageGlow 6s
+        ease-in-out
+        infinite;
+}
+
+@keyframes pageGlow{
+
+    0%,100%{
+        transform:scale(.9);
+        opacity:.4;
+    }
+
+    50%{
+        transform:scale(1.15);
+        opacity:1;
+    }
+}
+
+/* =========================================================
+   INTRO
+   ========================================================= */
+
+.eyebrow{
+
+    font-size:
+        clamp(9px,1vw,12px);
+
+    letter-spacing:
+        clamp(4px,1vw,9px);
+
+    text-transform:uppercase;
+
+    color:
+        rgba(180,207,245,.58);
+
+    margin-bottom:24px;
+
+    animation:
+        letterFade 1s
+        ease both;
+}
+
+@keyframes letterFade{
+
+    from{
+        opacity:0;
+        letter-spacing:15px;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+.hero-title{
+
+    font-size:
+        clamp(58px,11vw,160px);
+
+    line-height:.82;
+
+    font-weight:900;
+
+    letter-spacing:-.075em;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #e5efff 30%,
+            #9db7dc 70%,
+            #526986 100%
+        );
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+
+    color:transparent;
+
+    filter:
+        drop-shadow(
+            0 25px 45px
+            rgba(0,0,0,.55)
+        );
+
+    animation:
+        titleFloat 6s
+        ease-in-out
+        infinite;
+}
+
+@keyframes titleFloat{
+
+    0%,100%{
+        transform:
+            translateY(0);
+    }
+
+    50%{
+        transform:
+            translateY(-7px);
+    }
+}
+
+.hero-sub{
+
+    margin-top:35px;
+
+    max-width:700px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:
+        clamp(16px,2vw,25px);
+
+    line-height:1.75;
+
+    color:
+        rgba(226,236,250,.68);
+
+    font-style:italic;
+
+    animation:
+        softRise 1.4s
+        .35s both;
+}
+
+@keyframes softRise{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0);
+    }
+}
+
+/* =========================================================
+   COMMON CONTENT
+   ========================================================= */
+
+.section-number{
+
+    font-size:9px;
+
+    letter-spacing:5px;
+
+    color:
+        var(--blue);
+
+    margin-bottom:20px;
+
+    text-transform:uppercase;
+}
+
+.section-title{
+
+    font-size:
+        clamp(32px,5vw,70px);
+
+    line-height:1;
+
+    letter-spacing:-.045em;
+
+    font-weight:800;
+
+    margin-bottom:22px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fff,
+            #a9bad4
+        );
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+
+    color:transparent;
+}
+
+.section-text{
+
+    width:min(720px,88vw);
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:
+        clamp(14px,1.5vw,20px);
+
+    line-height:2;
+
+    color:
+        rgba(220,230,244,.62);
+}
+
+/* =========================================================
+   INSTITUTE CARD
+   ========================================================= */
+
+.institute-card{
+
+    margin-top:35px;
+
+    padding:
+        25px 35px;
+
+    border:
+        1px solid
+        var(--border);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.07),
+            rgba(255,255,255,.015)
+        );
+
+    border-radius:20px;
+
+    box-shadow:
+        0 25px 90px
+        rgba(0,0,0,.35),
+
+        inset 0 1px 0
+        rgba(255,255,255,.07);
+
+    backdrop-filter:
+        blur(20px);
+
+    animation:
+        cardFloat 5s
+        ease-in-out
+        infinite;
+}
+
+@keyframes cardFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+.institute-name{
+
+    font-size:
+        clamp(13px,1.8vw,21px);
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    color:#eaf2ff;
+}
+
+.institute-sub{
+
+    margin-top:9px;
+
+    font-size:10px;
+
+    letter-spacing:3px;
+
+    color:
+        rgba(160,191,232,.55);
+
+    text-transform:uppercase;
+}
+
+/* =========================================================
+   INSTRUCTOR CARD
+   ========================================================= */
+
+.people{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    margin-top:35px;
+
+    width:100%;
+}
+
+.person{
+
+    min-width:
+        min(270px,82vw);
+
+    padding:25px 30px;
+
+    border:
+        1px solid
+        rgba(180,210,255,.12);
+
+    border-radius:18px;
+
+    background:
+        rgba(255,255,255,.035);
+
+    backdrop-filter:
+        blur(16px);
+
+    transition:
+        transform .4s,
+        border .4s,
+        box-shadow .4s;
+
+    animation:
+        personAppear .9s both;
+}
+
+.person:nth-child(2){
+
+    animation-delay:.18s;
+}
+
+.person:hover{
+
+    transform:
+        translateY(-8px)
+        scale(1.02);
+
+    border-color:
+        rgba(170,210,255,.3);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,.35);
+}
+
+@keyframes personAppear{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(25px)
+            scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+.person-role{
+
+    font-size:8px;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    color:
+        var(--blue);
+
+    margin-bottom:10px;
+}
+
+.person-name{
+
+    font-size:20px;
+
+    font-weight:700;
+}
+
+.person-desc{
+
+    margin-top:8px;
+
+    font-size:10px;
+
+    color:
+        rgba(215,225,240,.48);
+}
+
+/* =========================================================
+   MEMORY QUOTE
+   ========================================================= */
+
+.quote{
+
+    position:relative;
+
+    width:min(850px,90vw);
+
+    padding:
+        45px 55px;
+
+    border:
+        1px solid
+        rgba(180,210,255,.1);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.045),
+            rgba(255,255,255,.012)
+        );
+
+    border-radius:24px;
+
+    backdrop-filter:
+        blur(22px);
+
+    box-shadow:
+        0 35px 100px
+        rgba(0,0,0,.4);
+
+    overflow:hidden;
+}
+
+.quote::before{
+
+    content:"“";
+
+    position:absolute;
+
+    top:-25px;
+    left:25px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:160px;
+
+    color:
+        rgba(125,183,255,.07);
+}
+
+.quote-text{
+
+    position:relative;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-style:italic;
+
+    font-size:
+        clamp(17px,2.1vw,28px);
+
+    line-height:1.8;
+
+    color:
+        rgba(240,246,255,.76);
+}
+
+/* =========================================================
+   DIALOGUE WALL
+   ========================================================= */
+
+.dialogue-wall{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:13px;
+
+    width:min(800px,90vw);
+
+    margin-top:30px;
+}
+
+.dialogue{
+
+    padding:
+        10px 17px;
+
+    border-radius:100px;
+
+    border:
+        1px solid
+        rgba(170,205,255,.12);
+
+    background:
+        rgba(255,255,255,.035);
+
+    color:
+        rgba(225,235,250,.58);
+
+    font-size:10px;
+
+    letter-spacing:.5px;
+
+    animation:
+        dialogueFloat
+        calc(3s + var(--d))
+        ease-in-out
+        infinite
+        alternate;
+}
+
+.dialogue:nth-child(2n){
+
+    --d:1s;
+}
+
+.dialogue:nth-child(3n){
+
+    --d:1.7s;
+}
+
+@keyframes dialogueFloat{
+
+    from{
+        transform:
+            translateY(0);
+    }
+
+    to{
+        transform:
+            translateY(-7px);
+    }
+}
+
+.dialogue.special{
+
+    color:#dbeaff;
+
+    border-color:
+        rgba(125,183,255,.35);
+
+    box-shadow:
+        0 0 25px
+        rgba(90,150,255,.08);
+}
+
+/* =========================================================
+   STUDENT MEMORY CARDS
+   ========================================================= */
+
+.student-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(210px,1fr)
+        );
+
+    gap:14px;
+
+    width:min(1000px,92vw);
+
+    max-height:
+        min(510px,60vh);
+
+    overflow-y:auto;
+
+    padding:10px;
+
+    scrollbar-width:none;
+}
+
+.student-grid::-webkit-scrollbar{
+
+    display:none;
+}
+
+.student-card{
+
+    position:relative;
+
+    padding:20px;
+
+    min-height:175px;
+
+    text-align:left;
+
+    border:
+        1px solid
+        rgba(180,210,255,.1);
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.012)
+        );
+
+    backdrop-filter:
+        blur(15px);
+
+    overflow:hidden;
+
+    transition:
+        transform .45s
+        cubic-bezier(.16,1,.3,1),
+        border .45s,
+        box-shadow .45s;
+
+    cursor:pointer;
+}
+
+.student-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+    height:150px;
+
+    right:-80px;
+    top:-80px;
+
+    border-radius:50%;
+
+    background:
+        rgba(110,170,255,.08);
+
+    filter:blur(15px);
+
+    transition:.5s;
+}
+
+.student-card:hover{
+
+    transform:
+        translateY(-7px)
+        rotateX(2deg);
+
+    border-color:
+        rgba(170,210,255,.28);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,.35);
+}
+
+.student-card:hover::after{
+
+    transform:
+        scale(1.7);
+}
+
+.roll{
+
+    font-size:8px;
+
+    letter-spacing:3px;
+
+    color:
+        rgba(135,174,225,.5);
+
+    text-transform:uppercase;
+}
+
+.student-name{
+
+    margin-top:12px;
+
+    font-size:18px;
+
+    font-weight:700;
+}
+
+.student-message{
+
+    margin-top:9px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-style:italic;
+
+    font-size:11px;
+
+    line-height:1.7;
+
+    color:
+        rgba(220,230,245,.53);
+}
+
+/* =========================================================
+   FINAL
+   ========================================================= */
+
+.final-title{
+
+    font-size:
+        clamp(55px,10vw,145px);
+
+    line-height:.85;
+
+    font-weight:900;
+
+    letter-spacing:-.075em;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fff,
+            #c2d8f5,
+            #627a9e
+        );
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+
+    color:transparent;
+
+    animation:
+        finalBreath 5s
+        ease-in-out
+        infinite;
+}
+
+@keyframes finalBreath{
+
+    0%,100%{
+        filter:
+            drop-shadow(
+                0 0 20px
+                rgba(120,180,255,.05)
+            );
+    }
+
+    50%{
+        filter:
+            drop-shadow(
+                0 0 45px
+                rgba(120,180,255,.22)
+            );
+    }
+}
+
+.final-line{
+
+    width:min(420px,65vw);
+
+    height:1px;
+
+    margin:35px auto;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(190,220,255,.7),
+            transparent
+        );
+
+    animation:
+        linePulse 3s
+        ease-in-out
+        infinite;
+}
+
+@keyframes linePulse{
+
+    0%,100%{
+        opacity:.3;
+        transform:scaleX(.6);
+    }
+
+    50%{
+        opacity:1;
+        transform:scaleX(1);
+    }
+}
+
+.final-text{
+
+    max-width:700px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-style:italic;
+
+    font-size:
+        clamp(15px,1.8vw,23px);
+
+    line-height:1.9;
+
+    color:
+        rgba(225,235,248,.62);
+}
+
+/* =========================================================
+   CONTROLS
+   ========================================================= */
+
+.controls{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:25px;
+
+    transform:
+        translateX(-50%);
+
+    z-index:40;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.nav-btn{
+
+    width:48px;
+    height:48px;
+
+    border-radius:50%;
+
+    border:
+        1px solid
+        rgba(180,210,255,.15);
+
+    background:
+        rgba(255,255,255,.045);
+
+    color:#dceaff;
+
+    backdrop-filter:
+        blur(14px);
+
+    cursor:pointer;
+
+    transition:
+        .35s;
+
+    font-size:16px;
+}
+
+.nav-btn:hover{
+
+    background:
+        rgba(150,200,255,.12);
+
+    border-color:
+        rgba(190,220,255,.4);
+
+    transform:
+        scale(1.08);
+}
+
+.nav-btn:active{
+
+    transform:
+        scale(.92);
+}
+
+.memory-counter{
+
+    min-width:90px;
+
+    text-align:center;
+
+    font-size:9px;
+
+    letter-spacing:3px;
+
+    color:
+        rgba(220,230,245,.45);
+}
+
+/* =========================================================
+   SIDE MEMORY INDEX
+   ========================================================= */
+
+.index{
+
+    position:fixed;
+
+    right:28px;
+
+    top:50%;
+
+    transform:
+        translateY(-50%);
+
+    z-index:35;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+}
+
+.index-dot{
+
+    width:5px;
+    height:5px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.2);
+
+    transition:
+        .4s;
+
+    cursor:pointer;
+}
+
+.index-dot.active{
+
+    transform:
+        scale(1.8);
+
+    background:
+        #b8d9ff;
+
+    box-shadow:
+        0 0 12px
+        rgba(150,200,255,.8);
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:100;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:25px;
+
+    background:
+        rgba(0,0,0,.72);
+
+    backdrop-filter:
+        blur(18px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+        .5s;
+}
+
+.modal.open{
+
+    opacity:1;
+
+    visibility:visible;
+}
+
+.modal-box{
+
+    position:relative;
+
+    width:min(650px,92vw);
+
+    max-height:80vh;
+
+    overflow:auto;
+
+    padding:35px;
+
+    border:
+        1px solid
+        rgba(190,220,255,.18);
+
+    border-radius:24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18,27,44,.94),
+            rgba(4,7,14,.96)
+        );
+
+    box-shadow:
+        0 40px 120px
+        rgba(0,0,0,.7);
+
+    transform:
+        translateY(30px)
+        scale(.95);
+
+    transition:
+        .6s
+        cubic-bezier(.16,1,.3,1);
+}
+
+.modal.open .modal-box{
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+.modal-close{
+
+    position:absolute;
+
+    right:18px;
+    top:18px;
+
+    width:35px;
+    height:35px;
+
+    border-radius:50%;
+
+    border:
+        1px solid
+        rgba(255,255,255,.12);
+
+    background:
+        rgba(255,255,255,.04);
+
+    color:white;
+
+    cursor:pointer;
+}
+
+.modal-label{
+
+    font-size:8px;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    color:
+        var(--blue);
+
+    margin-bottom:12px;
+}
+
+.modal-title{
+
+    font-size:30px;
+
+    font-weight:800;
+
+    margin-bottom:20px;
+}
+
+.modal-body{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:16px;
+
+    line-height:2;
+
+    color:
+        rgba(225,235,248,.67);
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+.toast{
+
+    position:fixed;
+
+    left:50%;
+
+    top:90px;
+
+    transform:
+        translate(-50%,-20px);
+
+    z-index:110;
+
+    padding:
+        11px 18px;
+
+    border:
+        1px solid
+        rgba(180,215,255,.15);
+
+    border-radius:100px;
+
+    background:
+        rgba(8,13,23,.75);
+
+    backdrop-filter:
+        blur(15px);
+
+    font-size:9px;
+
+    letter-spacing:1px;
+
+    color:
+        rgba(230,240,255,.65);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:
+        .5s;
+}
+
+.toast.show{
+
+    opacity:1;
+
+    transform:
+        translate(-50%,0);
+}
+
+/* =========================================================
+   FLASH
+   ========================================================= */
+
+.flash{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:200;
+
+    pointer-events:none;
+
+    background:white;
+
+    opacity:0;
+}
+
+.flash.go{
+
+    animation:
+        cinematicFlash .9s
+        ease-out;
+}
+
+@keyframes cinematicFlash{
+
+    0%{
+        opacity:.5;
+    }
+
+    100%{
+        opacity:0;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media(max-width:700px){
+
+    .topbar{
+
+        height:60px;
+    }
+
+    .brand-text{
+
+        font-size:7px;
+
+        letter-spacing:2px;
+    }
+
+    .progress-area{
+
+        gap:7px;
+    }
+
+    .progress{
+
+        width:65px;
+    }
+
+    .stage{
+
+        padding:
+            80px 12px 90px;
+    }
+
+    .page{
+
+        height:
+            calc(100vh - 150px);
+
+        width:94vw;
+    }
+
+    .quote{
+
+        padding:
+            30px 24px;
+    }
+
+    .student-grid{
+
+        grid-template-columns:
+            repeat(1,1fr);
+
+        max-height:
+            56vh;
+    }
+
+    .student-card{
+
+        min-height:140px;
+    }
+
+    .index{
+
+        right:12px;
+    }
+
+    .controls{
+
+        bottom:15px;
+    }
+
+    .nav-btn{
+
+        width:44px;
+        height:44px;
+    }
+
+    .people{
+
+        flex-direction:column;
+
+        align-items:center;
+
+        margin-top:20px;
+    }
+
+    .person{
+
+        width:80%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ======================================================
+     VISUAL ENGINE
+     ====================================================== -->
+
+<canvas id="canvas"></canvas>
+
+<div class="aurora"></div>
+
+<div class="grain"></div>
+
+<div class="vignette"></div>
+
+<div class="flash" id="flash"></div>
+
+
+<!-- ======================================================
+     TOP BAR
+     ====================================================== -->
+
+<header class="topbar">
+
+    <div class="brand">
+
+        <span class="brand-mark"></span>
+
+        <span class="brand-text">
+            The Standard School System
+            • Head Faqirian
+        </span>
+
+    </div>
+
+    <div class="progress-area">
+
+        <div class="progress">
+
+            <div
+                class="progress-fill"
+                id="progressFill">
+            </div>
+
+        </div>
+
+        <span
+            class="counter"
+            id="counter">
+            01 / 12
+        </span>
+
+    </div>
+
+</header>
+
+
+<!-- ======================================================
+     MAIN EXPERIENCE
+     ====================================================== -->
+
+<main class="stage">
+
+
+<!-- ======================================================
+     01 — OPENING
+     ====================================================== -->
+
+<section
+    class="page active"
+    data-page="0">
+
+    <div class="eyebrow">
+        A Digital Farewell Archive
+    </div>
+
+    <h1 class="hero-title">
+        BATCH 2
+    </h1>
+
+    <p class="hero-sub">
+        Kuch chapters khatam nahi hotay...
+        bas unki kahaniyan
+        memories ban jati hain.
+    </p>
+
+</section>
+
+
+<!-- ======================================================
+     02 — INSTITUTE
+     ====================================================== -->
+
+<section
+    class="page"
+    data-page="1">
+
+    <div class="section-number">
+        Memory 02 / Beginning
+    </div>
+
+    <h2 class="section-title">
+        Yahan se safar shuru hua.
+    </h2>
+
+    <p class="section-text">
+
+        The Standard School System —
+        Head Faqirian.
+
+        Yahin se Batch 2 ne Computer Science
+        ka apna safar shuru kiya.
+
+        Kisi ko sirf course complete karna tha,
+        kisi ko computers samajhne thay,
+        aur kisi ko apne future ki taraf
+        pehla qadam lena tha.
+
+        Lekin kisi ko nahi pata tha ke
+        ye classroom ek din itni yaadein
+        de jayega.
+
+    </p>
+
+    <div class="institute-card">
+
+        <div class="institute-name">
+            THE STANDARD SCHOOL SYSTEM
+        </div>
+
+        <div class="institute-sub">
+            Head Faqirian • Computer Science Course • Batch 2
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     03 — PEOPLE
+     ====================================================== -->
+
+<section
+    class="page"
+    data-page="2">
+
+    <div class="section-number">
+        Memory 03 / People
+    </div>
+
+    <h2 class="section-title">
+        Is safar ke do naam.
+    </h2>
+
+    <p class="section-text">
+        Ek taraf course ko samjhane wala instructor,
+        aur doosri taraf institute ko support aur
+        motivation dene wale Head of Institute.
+    </p>
+
+    <div class="people">
+
+        <div class="person">
+
+            <div class="person-role">
+                Course Instructor / Cadre Leader
+            </div>
+
+            <div class="person-name">
+                Shabab Ali
+            </div>
+
+            <div class="person-desc">
+                Computer Science Course Instructor
+                • Batch 2
+            </div>
+
+        </div>
+
+        <div class="person">
+
+            <div class="person-role">
+                Principal / Head of Institute
+            </div>
+
+            <div class="person-name">
+                Sir Mohsin Ali
+            </div>
+
+            <div class="person-desc">
+                Full support, motivation
+                aur students ki guidance.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     04 — CLASSROOM
+     ====================================================== -->
+
+<section
+    class="page"
+    data-page="3">
+
+    <div class="section-number">
+        Memory 04 / Classroom
+    </div>
+
+    <h2 class="section-title">
+        Kabhi classroom...
+        kabhi family.
+    </h2>
+
+    <div class="quote">
+
+        <div class="quote-text">
+
+            Classroom mein kabhi discipline ka
+            serious mahol hota tha,
+            kabhi friendly moments,
+            kabhi hansi mazaak,
+            aur kabhi woh moments
+            jo ab yaad ban kar reh jayenge.
+
+            <br><br>
+
+            Mene tum logon ke saath
+            waqai bohat acha waqt guzara.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     05 — WHAT WAS TAUGHT
+     ====================================================== -->
+
+<section
+    class="page"
+    data-page="4">
+
+    <div class="section-number">
+        Memory 05 / Lessons
+    </div>
+
+    <h2 class="section-title">
+        Mene bohat kuch sikhaya...
+    </h2>
+
+    <p class="section-text">
+
+        Computer Science ke concepts,
+        discipline,
+        instructions ko samajhna,
+        responsibility,
+        consistency aur
+        seekhne ka attitude.
+
+        <br><br>
+
+        Lekin phir mujhe samajh aya...
+
+        Course ka extra knowledge shayad
+        sab se pehle yaad na raha ho,
+        lekin kuch jawab zaroor
+        permanently Batch 2 ka hissa ban gaye.
+
+    </p>
+
+    <div class="dialogue-wall">
+
+        <span class="dialogue special">
+            Yes Sir
+        </span>
+
+        <span class="dialogue">
+            Ok Sir
+        </span>
+
+        <span class="dialogue">
+            Thank You Sir
+        </span>
+
+        <span class="dialogue">
+            Sorry Sir
+        </span>
+
+        <span class="dialogue">
+            Right Sir
+        </span>
+
+        <span class="dialogue special">
+            Okie Sir
+        </span>
+
+        <span class="dialogue">
+            G Sir
+        </span>
+
+        <span class="dialogue">
+            G Sir G
+        </span>
+
+        <span class="dialogue">
+            Oky Sir
+        </span>
+
+        <span class="dialogue special">
+            S Ok Sir
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     06 — ICONIC MOMENTS
+     ====================================================== -->
+
+<section
+    class="page"
+    data-page="5">
+
+    <div class="section-number">
+        Memory 06 / Little Things
+    </div>
+
+    <h2 class="section-title">
+        Choti choti baatein...
+    </h2>
+
+    <div class="quote">
+
+        <div class="quote-text">
+
+            Kabhi kisi mushkil baat par
+            classroom ka mood serious hota,
+            aur mera favourite jawab hota:
+
+            <br><br>
+
+            <strong style="
+                color:#dbeaff;
+                font-style:normal;
+            ">
+                “Abhi mujhe bohat kuch
+                karna baqi hai.” 🥺
+            </strong>
+
+            <br><br>
+
+            Shayad us waqt ye sirf ek dialogue tha,
+            lekin aaj peeche mur kar dekhta hoon
+            to har dialogue ek memory lagta hai.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     07 — SUPPORT
+     ====================================================== -->
+
+<section
+    class="page"
+    data-page="6">
+
+    <div class="section-number">
+        Memory 07 / Support
+    </div>
+
+    <h2 class="section-title">
+        Kuch log sirf kehte nahi...
+        kharay bhi hotay hain.
+    </h2>
+
+    <p class="section-text">
+
+        Jab maine poocha ke apni puri zindagi kon dega ,
+        to Sir Mohsin Ali aur Reeba ne
+        jis confidence aur khuloos ke saath
+        apna support express kiya,
+        woh moment mere liye
+        hamesha yaadgar rahega.
+
+        <br><br>
+
+        Har support ka jawab alfaaz mein
+        dena mumkin nahi hota.
+
+        Kuch cheezen bas dil mein
+        sambhal kar rakhi jati hain.
+
+    </p>
+
+</section>
+
+
+<!-- ======================================================
+     08 — STUDENT ARCHIVE
+     ====================================================== -->
+
+<section
+    class="page"
+    data-page="7">
+
+    <div class="section-number">
+        Memory 08 / Roll Number Archive
+    </div>
+
+    <h2 class="section-title">
+        Batch 2 — Roll Call
+    </h2>
+
+    <p class="section-text"
+       style="margin-bottom:20px;font-size:13px;">
+
+        Jahan tak meri yaad aur notes ne
+        saath diya, wahan se
+        ek ek naam ke liye
+        dil se shukriya.Niche scroll kr lein names ko.
+
+    </p>
+
+    <div class="student-grid">
+
+
+        <article
+            class="student-card"
+            data-student="Reeba Shabbir">
+
+            <div class="roll">
+                Roll No. 01
+            </div>
+
+            <div class="student-name">
+                Reeba Shabbir
+            </div>
+
+            <div class="student-message">
+
+                Aap ka bohat shukriya.
+                Jitna shukriya ada karun
+                utna kam hai.
+
+                Dil se dua karna,
+                namaz parh kar dua dena,
+                mere liye waqai bohat bari
+                kamyabi aur khushi hai.
+
+                Allah aap ko hamesha
+                kamyab rakhe.
+
+            </div>
+
+        </article>
+
+
+        <article
+            class="student-card"
+            data-student="Faizan Saif">
+
+            <div class="roll">
+                Roll No. 02
+            </div>
+
+            <div class="student-name">
+                Faizan Saif
+            </div>
+
+            <div class="student-message">
+
+                Aap ne shayad kabhi apna
+                khuloos bohat openly express
+                nahi kiya,
+                lekin aap ki sincerity,
+                respect aur izzat dene ka
+                bohat shukriya.
+
+            </div>
+
+        </article>
+
+
+        <article
+            class="student-card"
+            data-student="Hira Saif">
+
+            <div class="roll">
+                Roll No. 03
+            </div>
+
+            <div class="student-name">
+                Hira Saif
+            </div>
+
+            <div class="student-message">
+
+                Aap ka bhi bohat shukriya.
+                Aap ne dua ki,
+                izzat di aur
+                is safar ka hissa banin.
+
+                Allah aap ko khush rakhe.
+
+            </div>
+
+        </article>
+
+
+        <article
+            class="student-card"
+            data-student="Noman Ali">
+
+            <div class="roll">
+                Roll No. 04
+            </div>
+
+            <div class="student-name">
+                Noman Ali
+            </div>
+
+            <div class="student-message">
+
+                Aap ne izzat di,
+                har cheez ko samajhne ki
+                koshish ki aur
+                thori bohat masti ke saath
+                course complete kiya.
+
+                Shukriya.
+
+            </div>
+
+        </article>
+
+
+        <article
+            class="student-card"
+            data-student="Hamid Mukhtar">
+
+            <div class="roll">
+                Roll No. 05
+            </div>
+
+            <div class="student-name">
+                Hamid Mukhtar
+            </div>
+
+            <div class="student-message">
+
+                Aap ka bohat shukriya.
+                Aap ne bohat izzat di.
+
+                Waqai aap ke confidence,
+                khuloos aur intelligence
+                ne mujhe impress kiya.
+
+            </div>
+
+        </article>
+
+
+        <article
+            class="student-card"
+            data-student="Menahil Ahsanullah">
+
+            <div class="roll">
+                Roll No. 06
+            </div>
+
+            <div class="student-name">
+                Menahil Ahsanullah
+            </div>
+
+            <div class="student-message">
+
+                Aap ne dua bhi ki,
+                khuloos se izzat bhi di.
+
+                Sirf dar ki wajah se nahi,
+                balke dil se respect karna
+                waqai qabil-e-qadr hai.
+
+                Bohat shukriya.
+
+            </div>
+
+        </article>
+
+
+        <article
+            class="student-card"
+            data-student="Ariba Nazir">
+
+            <div class="roll">
+                Roll No. 07
+            </div>
+
+            <div class="student-name">
+                Ariba Nazir
+            </div>
+
+            <div class="student-message">
+
+                Aap ka bohat shukriya.
+
+                Aap ne respect di,
+                discipline follow kiya
+                aur instructions ko
+                sunne aur samajhne ki
+                koshish ki.
+
+                Aap ka discipline
+                waqai impressive raha.
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     09 — GRATITUDE
+     ====================================================== -->
+
+<section
+    class="page"
+    data-page="8">
+
+    <div class="section-number">
+        Memory 09 / Gratitude
+    </div>
+
+    <h2 class="section-title">
+        Ye qarz shayad kabhi ada na ho.
+    </h2>
+
+    <div class="quote">
+
+        <div class="quote-text">
+
+            Aap sab ne mujhe jo izzat di,
+            jis tarah meri baat suni,
+            jis tarah mere saath Batch 2
+            ka safar share kiya...
+
+            <br><br>
+
+            Main chah kar bhi is mohabbat,
+            izzat aur duaon ka qarz
+            poori tarah ada nahi kar sakta.
+
+            <br><br>
+
+            Bas dil se ek hi baat hai:
+
+            <br>
+
+            <strong style="
+                color:#e2eeff;
+                font-style:normal;
+            ">
+                Thank You, Batch 2.
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     10 — SIR MOHSIN
+     ====================================================== -->
+
+<section
+    class="page"
+    data-page="9">
+
+    <div class="section-number">
+        Memory 10 / Special Thanks
+    </div>
+
+    <h2 class="section-title">
+        Special Thanks.
+    </h2>
+
+    <div class="quote">
+
+        <div class="quote-text">
+
+            Sir Mohsin Ali,
+
+            <br><br>
+
+            Bachon ko motivation dene,
+            unke confusions door karne,
+            support karne aur
+            har stage par izzat dene ka
+            dil se bohat shukriya.
+
+            <br><br>
+
+            Aap ki support ne
+            is safar ko bohat behtar banaya.
+
+            <br><br>
+
+            <strong style="
+                color:#e0edff;
+                font-style:normal;
+            ">
+                Thank you, Sir.
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     11 — REQUEST
+     ====================================================== -->
+
+<section
+    class="page"
+    data-page="10">
+
+    <div class="section-number">
+        Memory 11 / One Request
+    </div>
+
+    <h2 class="section-title">
+        Sirf ek request hai.
+    </h2>
+
+    <p class="section-text">
+
+        Aise hi dil mein izzat rakhta rehna.
+
+        <br><br>
+
+        Aur kabhi kabhi mere liye bhi
+        dua karte rehna.
+
+        <br><br>
+
+        Main bhi aap sab ke liye
+        dua karta rahunga.
+
+        <br><br>
+
+        Waqai,
+        aap sab ne dil par
+        ek mark chhor diya hai
+        jo waqt ke saath bhi
+        aasani se nahi mitega.
+
+    </p>
+
+</section>
+
+
+<!-- ======================================================
+     12 — FINAL
+     ====================================================== -->
+
+<section
+    class="page"
+    data-page="11">
+
+    <div class="section-number">
+        Final Memory
+    </div>
+
+    <div class="final-title">
+        GOODBYE
+    </div>
+
+    <div class="final-line"></div>
+
+    <p class="final-text">
+
+        Batch 2,
+
+        <br><br>
+
+        Ab safar aage jana hai.
+
+        <br>
+
+        Allah aap sab ko
+        zindagi mein bohat si
+        kamyabiyan de.
+
+        <br><br>
+
+        Aur ek baat yaad rakhna:
+
+        <br><br>
+
+        Jab bhi meri zaroorat ho,
+        mujhe yaad rakhna.
+
+        Ho sakta hai kisi na kisi
+        waqt main aap ke kaam aa jaun.
+
+        <br><br>
+Aur ik bat ka "<b>Abhi mujhe bahut zinda rehna hai, abhi dekha hi kiya hai 🥹🥹🥹</b>"
+Meri PMA Selection ki dua krna. 
+        Aap sab ka bohat bohat shukriya.
+
+        <br>
+
+        <strong>
+            Good Luck, Batch 2.
+        </strong>
+
+    </p>
+
+</section>
+
+
+</main>
+
+
+<!-- ======================================================
+     SIDE INDEX
+     ====================================================== -->
+
+<div
+    class="index"
+    id="index">
+</div>
+
+
+<!-- ======================================================
+     CONTROLS
+     ====================================================== -->
+
+<div class="controls">
+
+    <button
+        class="nav-btn"
+        id="prevBtn"
+        aria-label="Previous">
+        ←
+    </button>
+
+    <div
+        class="memory-counter"
+        id="memoryCounter">
+        01 / 12
+    </div>
+
+    <button
+        class="nav-btn"
+        id="nextBtn"
+        aria-label="Next">
+        →
+    </button>
+
+</div>
+
+
+<!-- ======================================================
+     MODAL
+     ====================================================== -->
+
+<div
+    class="modal"
+    id="modal">
+
+    <div class="modal-box">
+
+        <button
+            class="modal-close"
+            id="modalClose">
+            ×
+        </button>
+
+        <div
+            class="modal-label"
+            id="modalLabel">
+            Student Memory
+        </div>
+
+        <div
+            class="modal-title"
+            id="modalTitle">
+        </div>
+
+        <div
+            class="modal-body"
+            id="modalBody">
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================================
+     TOAST
+     ====================================================== -->
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+<script>
+
+/* =========================================================
+   BATCH 2 — INTERACTIVE MEMORY ENGINE
+   ========================================================= */
+
+const canvas =
+    document.getElementById("canvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+let W = innerWidth;
+let H = innerHeight;
+
+let DPR =
+    Math.min(
+        devicePixelRatio || 1,
+        2
+    );
+
+function resize(){
+
+    W = innerWidth;
+    H = innerHeight;
+
+    DPR =
+        Math.min(
+            devicePixelRatio || 1,
+            2
+        );
+
+    canvas.width =
+        W * DPR;
+
+    canvas.height =
+        H * DPR;
+
+    canvas.style.width =
+        W + "px";
+
+    canvas.style.height =
+        H + "px";
+
+    ctx.setTransform(
+        DPR,
+        0,
+        0,
+        DPR,
+        0,
+        0
+    );
+}
+
+resize();
+
+window.addEventListener(
+    "resize",
+    resize
+);
+
+
+/* =========================================================
+   PARTICLE SYSTEM
+   ========================================================= */
+
+const particles = [];
+
+const PARTICLES =
+    Math.min(
+        1500,
+        Math.floor(
+            W * H / 950
+        )
+    );
+
+class Particle{
+
+    constructor(
+        x,
+        y,
+        mode="dust"
+    ){
+
+        this.x =
+            x ??
+            Math.random()*W;
+
+        this.y =
+            y ??
+            Math.random()*H;
+
+        this.mode=mode;
+
+        this.vx =
+            (Math.random()-.5)*.35;
+
+        this.vy =
+            -(Math.random()*.45+.05);
+
+        this.size =
+            Math.random()*1.5+.15;
+
+        this.alpha =
+            Math.random()*.6+.05;
+
+        this.phase =
+            Math.random()*Math.PI*2;
+
+        this.speed =
+            Math.random()*.02+.005;
+
+        this.depth =
+            Math.random()*.9+.1;
+    }
+
+    update(t){
+
+        this.phase +=
+            this.speed;
+
+        if(this.mode==="dust"){
+
+            this.x +=
+                this.vx +
+                Math.sin(
+                    t*.0004+
+                    this.phase
+                )*.08;
+
+            this.y +=
+                this.vy *
+                this.depth;
+
+            if(this.y < -10){
+
+                this.y=H+10;
+                this.x=Math.random()*W;
+            }
+
+        }else if(
+            this.mode==="spark"
+        ){
+
+            this.x += this.vx;
+            this.y += this.vy;
+
+            this.vy += .025;
+
+            this.alpha -= .008;
+
+            if(
+                this.alpha<=0
+            ){
+
+                this.alpha=0;
+            }
+        }
+    }
+
+    draw(){
+
+        ctx.beginPath();
+
+        ctx.arc(
+            this.x,
+            this.y,
+            this.size,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fillStyle =
+            `rgba(
+                185,
+                215,
+                255,
+                ${this.alpha}
+            )`;
+
+        ctx.fill();
+    }
+}
+
+for(
+    let i=0;
+    i<PARTICLES;
+    i++
+){
+
+    particles.push(
+        new Particle()
+    );
+}
+
+
+/* =========================================================
+   SHOOTING STARS
+   ========================================================= */
+
+const shooting=[];
+
+function newShooting(){
+
+    return {
+
+        x:
+            Math.random()*W*.7,
+
+        y:
+            Math.random()*H*.35,
+
+        length:
+            90+
+            Math.random()*150,
+
+        speed:
+            8+
+            Math.random()*7,
+
+        life:0,
+
+        maxLife:
+            45+
+            Math.random()*60
+    };
+}
+
+for(
+    let i=0;
+    i<4;
+    i++
+){
+
+    const s =
+        newShooting();
+
+    s.life =
+        Math.random()*
+        s.maxLife;
+
+    shooting.push(s);
+}
+
+
+/* =========================================================
+   MOUSE PARALLAX
+   ========================================================= */
+
+let mouseX=W/2;
+let mouseY=H/2;
+
+let targetX=mouseX;
+let targetY=mouseY;
+
+window.addEventListener(
+    "pointermove",
+    e=>{
+
+        targetX=e.clientX;
+        targetY=e.clientY;
+    }
+);
+
+
+/* =========================================================
+   CANVAS RENDER
+   ========================================================= */
+
+function render(t){
+
+    requestAnimationFrame(
+        render
+    );
+
+    mouseX +=
+        (targetX-mouseX)*.025;
+
+    mouseY +=
+        (targetY-mouseY)*.025;
+
+    ctx.clearRect(
+        0,
+        0,
+        W,
+        H
+    );
+
+    /* deep space */
+
+    const bg =
+        ctx.createRadialGradient(
+            W*.5,
+            H*.45,
+            0,
+            W*.5,
+            H*.5,
+            Math.max(W,H)*.75
+        );
+
+    bg.addColorStop(
+        0,
+        "#0a1220"
+    );
+
+    bg.addColorStop(
+        .55,
+        "#030711"
+    );
+
+    bg.addColorStop(
+        1,
+        "#010207"
+    );
+
+    ctx.fillStyle=bg;
+
+    ctx.fillRect(
+        0,
+        0,
+        W,
+        H
+    );
+
+
+    /* central breathing light */
+
+    const pulse =
+        1+
+        Math.sin(
+            t*.0011
+        )*.08;
+
+    const glow =
+        ctx.createRadialGradient(
+            W/2,
+            H/2,
+            0,
+            W/2,
+            H/2,
+            Math.min(W,H)*.48*pulse
+        );
+
+    glow.addColorStop(
+        0,
+        "rgba(85,145,255,.08)"
+    );
+
+    glow.addColorStop(
+        .45,
+        "rgba(50,90,170,.025)"
+    );
+
+    glow.addColorStop(
+        1,
+        "transparent"
+    );
+
+    ctx.fillStyle=glow;
+
+    ctx.fillRect(
+        0,
+        0,
+        W,
+        H
+    );
+
+
+    /* parallax */
+
+    ctx.save();
+
+    ctx.translate(
+        (mouseX-W/2)*.006,
+        (mouseY-H/2)*.006
+    );
+
+
+    /* particles */
+
+    particles.forEach(
+        p=>{
+            p.update(t);
+            p.draw();
+        }
+    );
+
+
+    /* connections */
+
+    for(
+        let i=0;
+        i<particles.length;
+        i+=5
+    ){
+
+        const a =
+            particles[i];
+
+        for(
+            let j=i+5;
+            j<particles.length;
+            j+=5
+        ){
+
+            const b =
+                particles[j];
+
+            const dx=
+                a.x-b.x;
+
+            const dy=
+                a.y-b.y;
+
+            const dist=
+                Math.sqrt(
+                    dx*dx+dy*dy
+                );
+
+            if(
+                dist<115
+            ){
+
+                const opacity =
+                    (1-dist/115)*.035;
+
+                ctx.beginPath();
+
+                ctx.moveTo(
+                    a.x,
+                    a.y
+                );
+
+                ctx.lineTo(
+                    b.x,
+                    b.y
+                );
+
+                ctx.strokeStyle =
+                    `rgba(
+                        145,
+                        190,
+                        255,
+                        ${opacity}
+                    )`;
+
+                ctx.lineWidth=.4;
+
+                ctx.stroke();
+            }
+        }
+    }
+
+
+    /* shooting stars */
+
+    shooting.forEach(
+        s=>{
+
+            s.life++;
+
+            s.x += s.speed;
+            s.y += s.speed*.32;
+
+            const fade =
+                Math.sin(
+                    Math.min(
+                        s.life/
+                        s.maxLife,
+                        1
+                    )*Math.PI
+                );
+
+            if(
+                s.x>W+200 ||
+                s.y>H+100 ||
+                s.life>s.maxLife
+            ){
+
+                Object.assign(
+                    s,
+                    newShooting()
+                );
+            }
+
+            const g =
+                ctx.createLinearGradient(
+                    s.x,
+                    s.y,
+                    s.x-s.length,
+                    s.y-s.length*.32
+                );
+
+            g.addColorStop(
+                0,
+                `rgba(
+                    255,
+                    255,
+                    255,
+                    ${fade}
+                )`
+            );
+
+            g.addColorStop(
+                1,
+                "rgba(255,255,255,0)"
+            );
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                s.x,
+                s.y
+            );
+
+            ctx.lineTo(
+                s.x-s.length,
+                s.y-s.length*.32
+            );
+
+            ctx.strokeStyle=g;
+
+            ctx.lineWidth=1;
+
+            ctx.stroke();
+        }
+    );
+
+    ctx.restore();
+
+
+    /* scanlines */
+
+    ctx.fillStyle=
+        "rgba(255,255,255,.006)";
+
+    for(
+        let y=0;
+        y<H;
+        y+=5
+    ){
+
+        ctx.fillRect(
+            0,
+            y,
+            W,
+            1
+        );
+    }
+}
+
+requestAnimationFrame(
+    render
+);
+
+
+/* =========================================================
+   PAGE NAVIGATION
+   ========================================================= */
+
+const pages =
+    [...document.querySelectorAll(".page")];
+
+const total =
+    pages.length;
+
+let current=0;
+
+const progressFill =
+    document.getElementById(
+        "progressFill"
+    );
+
+const counter =
+    document.getElementById(
+        "counter"
+    );
+
+const memoryCounter =
+    document.getElementById(
+        "memoryCounter"
+    );
+
+const index =
+    document.getElementById(
+        "index"
+    );
+
+
+/* =========================================================
+   CREATE INDEX DOTS
+   ========================================================= */
+
+pages.forEach(
+    (_,i)=>{
+
+        const dot =
+            document.createElement(
+                "div"
+            );
+
+        dot.className=
+            "index-dot";
+
+        dot.dataset.index=i;
+
+        dot.addEventListener(
+            "click",
+            ()=>{
+                goTo(i);
+            }
+        );
+
+        index.appendChild(dot);
+    }
+);
+
+const dots =
+    [...document.querySelectorAll(
+        ".index-dot"
+    )];
+
+
+/* =========================================================
+   UPDATE PAGE
+   ========================================================= */
+
+function updateUI(){
+
+    pages.forEach(
+        (page,i)=>{
+
+            page.classList.toggle(
+                "active",
+                i===current
+            );
+        }
+    );
+
+    dots.forEach(
+        (dot,i)=>{
+
+            dot.classList.toggle(
+                "active",
+                i===current
+            );
+        }
+    );
+
+    const number =
+        String(
+            current+1
+        ).padStart(2,"0");
+
+    const totalNumber =
+        String(total)
+        .padStart(2,"0");
+
+    counter.textContent =
+        `${number} / ${totalNumber}`;
+
+    memoryCounter.textContent =
+        `${number} / ${totalNumber}`;
+
+    progressFill.style.width =
+        `${(
+            (current+1)/total
+        )*100}%`;
+}
+
+
+/* =========================================================
+   GO TO
+   ========================================================= */
+
+function goTo(indexNumber){
+
+    if(
+        indexNumber<0 ||
+        indexNumber>=total
+    ){
+
+        return;
+    }
+
+    current=indexNumber;
+
+    updateUI();
+
+    cinematicFlash();
+
+    showToast(
+        getToast(current)
+    );
+}
+
+
+/* =========================================================
+   TOAST MESSAGES
+   ========================================================= */
+
+const toastMessages=[
+
+    "Safar shuru hota hai...",
+
+    "Yahi woh classroom tha...",
+
+    "Do logon ne is safar ko lead kiya...",
+
+    "Kuch classrooms yaad ban jate hain...",
+
+    "Yes Sir... Ok Sir... 😂",
+
+    "Kuch dialogues kabhi nahi bhoolte...",
+
+    "Support yaad reh jata hai.",
+
+    "Har naam ke peeche ek memory hai.",
+
+    "Shukriya kehna bhi kabhi kaafi nahi hota.",
+
+    "Special Thanks.",
+
+    "Sirf ek request...",
+
+    "Chapter closed. Memories saved."
+];
+
+function getToast(i){
+
+    return toastMessages[i] ||
+        "Memory saved.";
+}
+
+const toast =
+    document.getElementById(
+        "toast"
+    );
+
+let toastTimer;
+
+function showToast(text){
+
+    toast.textContent=text;
+
+    toast.classList.add(
+        "show"
+    );
+
+    clearTimeout(
+        toastTimer
+    );
+
+    toastTimer =
+        setTimeout(
+            ()=>{
+                toast.classList.remove(
+                    "show"
+                );
+            },
+            1800
+        );
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+document
+    .getElementById("nextBtn")
+    .addEventListener(
+        "click",
+        ()=>{
+            if(current<total-1){
+                goTo(current+1);
+            }
+        }
+    );
+
+document
+    .getElementById("prevBtn")
+    .addEventListener(
+        "click",
+        ()=>{
+            if(current>0){
+                goTo(current-1);
+            }
+        }
+    );
+
+
+/* =========================================================
+   KEYBOARD NAVIGATION
+   ========================================================= */
+
+window.addEventListener(
+    "keydown",
+    e=>{
+
+        if(
+            e.key==="ArrowRight" ||
+            e.key===" "
+        ){
+
+            e.preventDefault();
+
+            if(current<total-1)
+                goTo(current+1);
+
+        }
+
+        if(
+            e.key==="ArrowLeft"
+        ){
+
+            e.preventDefault();
+
+            if(current>0)
+                goTo(current-1);
+        }
+
+        if(
+            e.key==="Home"
+        ){
+
+            goTo(0);
+        }
+
+        if(
+            e.key==="End"
+        ){
+
+            goTo(total-1);
+        }
+
+        if(
+            e.key==="Escape"
+        ){
+
+            closeModal();
+        }
+    }
+);
+
+
+/* =========================================================
+   TOUCH SWIPE
+   ========================================================= */
+
+let touchStartX=0;
+let touchStartY=0;
+
+window.addEventListener(
+    "touchstart",
+    e=>{
+
+        touchStartX =
+            e.changedTouches[0].screenX;
+
+        touchStartY =
+            e.changedTouches[0].screenY;
+
+    },
+    {
+        passive:true
+    }
+);
+
+window.addEventListener(
+    "touchend",
+    e=>{
+
+        const x =
+            e.changedTouches[0].screenX;
+
+        const y =
+            e.changedTouches[0].screenY;
+
+        const dx =
+            x-touchStartX;
+
+        const dy =
+            y-touchStartY;
+
+        if(
+            Math.abs(dx)>60 &&
+            Math.abs(dx)>Math.abs(dy)
+        ){
+
+            if(dx<0){
+
+                if(current<total-1)
+                    goTo(current+1);
+
+            }else{
+
+                if(current>0)
+                    goTo(current-1);
+            }
+        }
+    },
+    {
+        passive:true
+    }
+);
+
+
+/* =========================================================
+   STUDENT MODAL
+   ========================================================= */
+
+const modal =
+    document.getElementById(
+        "modal"
+    );
+
+const modalTitle =
+    document.getElementById(
+        "modalTitle"
+    );
+
+const modalBody =
+    document.getElementById(
+        "modalBody"
+    );
+
+const modalLabel =
+    document.getElementById(
+        "modalLabel"
+    );
+
+const studentCards =
+    [...document.querySelectorAll(
+        ".student-card"
+    )];
+
+studentCards.forEach(
+    card=>{
+
+        card.addEventListener(
+            "click",
+            ()=>{
+
+                const name =
+                    card.querySelector(
+                        ".student-name"
+                    ).textContent
+                    .trim();
+
+                const body =
+                    card.querySelector(
+                        ".student-message"
+                    ).textContent
+                    .trim();
+
+                modalLabel.textContent=
+                    "Batch 2 / Personal Memory";
+
+                modalTitle.textContent=
+                    name;
+
+                modalBody.textContent=
+                    body;
+
+                modal.classList.add(
+                    "open"
+                );
+            }
+        );
+    }
+);
+
+
+function closeModal(){
+
+    modal.classList.remove(
+        "open"
+    );
+}
+
+document
+    .getElementById("modalClose")
+    .addEventListener(
+        "click",
+        closeModal
+    );
+
+modal.addEventListener(
+    "click",
+    e=>{
+
+        if(e.target===modal){
+
+            closeModal();
+        }
+    }
+);
+
+
+/* =========================================================
+   CLICK PARTICLE BURST
+   ========================================================= */
+
+window.addEventListener(
+    "pointerdown",
+    e=>{
+
+        if(
+            e.target.closest(
+                "button,.student-card"
+            )
+        ){
+
+            return;
+        }
+
+        for(
+            let i=0;
+            i<35;
+            i++
+        ){
+
+            const p =
+                new Particle(
+                    e.clientX,
+                    e.clientY,
+                    "spark"
+                );
+
+            const angle =
+                Math.random()*
+                Math.PI*2;
+
+            const speed =
+                Math.random()*7+2;
+
+            p.vx =
+                Math.cos(angle)*speed;
+
+            p.vy =
+                Math.sin(angle)*speed;
+
+            p.size =
+                Math.random()*2+.4;
+
+            p.alpha=.9;
+
+            particles.push(p);
+        }
+
+        cinematicFlash(.15);
+    }
+);
+
+
+/* =========================================================
+   CINEMATIC FLASH
+   ========================================================= */
+
+const flash =
+    document.getElementById(
+        "flash"
+    );
+
+function cinematicFlash(){
+
+    flash.classList.remove(
+        "go"
+    );
+
+    void flash.offsetWidth;
+
+    flash.classList.add(
+        "go"
+    );
+}
+
+
+/* =========================================================
+   AUTOMATIC CINEMATIC IDLE EFFECT
+   ========================================================= */
+
+let idleTimer;
+
+function resetIdle(){
+
+    clearTimeout(
+        idleTimer
+    );
+
+    idleTimer =
+        setTimeout(
+            ()=>{
+
+                /* gentle memory movement */
+
+                particles.forEach(
+                    p=>{
+                        p.phase += .3;
+                    }
+                );
+
+            },
+            5000
+        );
+}
+
+window.addEventListener(
+    "pointermove",
+    resetIdle
+);
+
+window.addEventListener(
+    "keydown",
+    resetIdle
+);
+
+
+/* =========================================================
+   DOUBLE CLICK — MEMORY BURST
+   ========================================================= */
+
+window.addEventListener(
+    "dblclick",
+    e=>{
+
+        for(
+            let i=0;
+            i<90;
+            i++
+        ){
+
+            const p =
+                new Particle(
+                    e.clientX,
+                    e.clientY,
+                    "spark"
+                );
+
+            const angle =
+                Math.random()*
+                Math.PI*2;
+
+            const speed =
+                Math.random()*11+2;
+
+            p.vx =
+                Math.cos(angle)*speed;
+
+            p.vy =
+                Math.sin(angle)*speed;
+
+            p.size =
+                Math.random()*2+.5;
+
+            p.alpha=1;
+
+            particles.push(p);
+        }
+
+        cinematicFlash();
+    }
+);
+
+
+/* =========================================================
+   STARTUP
+   ========================================================= */
+
+updateUI();
+
+showToast(
+    "Batch 2 Memory Archive opened."
+);
+
+
+/* =========================================================
+   FINAL AUTOMATIC EFFECT
+   ========================================================= */
+
+setInterval(
+    ()=>{
+
+        if(
+            current===total-1
+        ){
+
+            cinematicFlash();
+
+            for(
+                let i=0;
+                i<100;
+                i++
+            ){
+
+                const p =
+                    new Particle(
+                        W/2,
+                        H/2,
+                        "spark"
+                    );
+
+                const angle =
+                    Math.random()*
+                    Math.PI*2;
+
+                const speed =
+                    Math.random()*8+2;
+
+                p.vx=
+                    Math.cos(angle)*speed;
+
+                p.vy=
+                    Math.sin(angle)*speed;
+
+                p.alpha=.8;
+
+                p.size=
+                    Math.random()*2;
+            }
+        }
+
+    },
+    12000
+);
+
+</script>
+
+</body>
+  </html>
